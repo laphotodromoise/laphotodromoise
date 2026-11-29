@@ -332,24 +332,3 @@ header.site nav>ul>li>a,header.site nav .sub-toggle{vertical-align:top}
  header.site nav>ul>li{display:flex;align-items:center}
  header.site nav .sub-toggle{margin:0;line-height:inherit;-webkit-appearance:none;appearance:none;font-family:inherit}
 }
-
-/* Pages Pro : emplacements photo, cartes de prix, tarifs */
-.photo-a-venir{aspect-ratio:4/5;max-height:560px;width:100%;display:flex;align-items:center;justify-content:center;border:2px dashed var(--accent);border-radius:var(--r);color:var(--accent);font-weight:800;letter-spacing:4px;text-transform:uppercase;background:rgba(196,138,82,.06)}
-.offres.offres-2{grid-template-columns:repeat(2,minmax(0,420px));justify-content:center}
-.offres.offres-1{grid-template-columns:minmax(0,460px);justify-content:center}
-.inclus-pro{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;padding:0;margin:0 0 10px}
-.tarifs-pro{max-width:620px;margin:0 auto 18px;border:1px solid #6b5132;border-radius:14px;background:linear-gradient(180deg,#221c17,#121212)}
-.tarifs-pro p{display:flex;justify-content:space-between;gap:16px;margin:0;padding:16px 22px}
-.tarifs-pro p+p{border-top:1px solid #3a2c1e}
-.tarifs-pro strong{color:var(--accent);white-space:nowrap}
-.tarifs-pro small{color:var(--muted)}
-@media(max-width:900px){.offres.offres-2,.offres.offres-1{grid-template-columns:1fr}}
-/* Menu plus compact sur les écrans moyens (7 entrées avec « Pro ») */
-@media(max-width:1240px) and (min-width:901px){
- header.site nav ul{gap:2px}
- header.site nav a,header.site nav .sub-toggle{padding:8px 10px;font-size:.72rem;letter-spacing:.6px}
-}
-@media(max-width:1060px) and (min-width:901px){
- .brand small{display:none}
- header.site nav a,header.site nav .sub-toggle{padding:7px 7px;font-size:.68rem;letter-spacing:.3px}
-}
