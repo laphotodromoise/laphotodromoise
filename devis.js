@@ -31,6 +31,12 @@
       blocPro.hidden = !estPro;
       [].forEach.call(blocPro.querySelectorAll('input'), function (i) { i.disabled = !estPro; });
       if (f.elements['Société']) f.elements['Société'].required = estPro;
+      // Le code société ne concerne que les particuliers
+      var blocPart = f.querySelector('.part-champs');
+      if (blocPart) {
+        blocPart.hidden = estPro;
+        [].forEach.call(blocPart.querySelectorAll('input'), function (i) { i.disabled = estPro; });
+      }
     }
     [].forEach.call(f.querySelectorAll('input[name="Client"]'), function (r) { r.addEventListener('change', majClient); });
     majClient();
@@ -84,7 +90,7 @@
         "Nombre d'invités": val('Invités') || 'Non précisé',
         'Formule souhaitée': checked('Formule') || 'Non précisée',
         'Options': checked('Options') || 'Aucune',
-        'Code société': checked('Client') === 'Professionnel' ? (val('Code société') || '—') : '',
+        'Code société': checked('Client') === 'Professionnel' ? '' : (val('Code société') || '—'),
         'Nous a connus par': val('Source') || 'Non précisé',
         'Message': val('Message') || '—',
         '_subject': (checked('Client') === 'Professionnel' ? '💼 [Professionnel] ' : '📸 [Particulier] ') + 'Nouvelle demande de devis · '

@@ -9,7 +9,7 @@
 <link rel="icon" href="../../images/2be35024fd.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../style.css?v=5">
+<link rel="stylesheet" href="../../style.css?v=6">
 
 <script>try{history.scrollRestoration="manual"}catch(e){}function lpdTop(){document.documentElement.style.scrollBehavior="auto";window.scrollTo(0,0);document.documentElement.style.scrollBehavior=""}if(!location.hash){lpdTop();addEventListener("DOMContentLoaded",lpdTop);addEventListener("load",lpdTop);addEventListener("pageshow",lpdTop)}</script>
 </head><body class="v-fidele">
@@ -30,7 +30,7 @@
 <label>Nom &amp; Prénom<input name="Nom" required></label>
 <label>Téléphone portable<input name="Téléphone" type="tel" required></label>
 </div>
-<label>Adresse email<input name="email" type="email" required></label><div class="pro-champs" hidden><div class="row2"><label>Nom de la société<input name="Société" autocomplete="organization" disabled></label><label>N° SIRET (facultatif)<input name="SIRET" inputmode="numeric" disabled></label></div><label>Code société<input name="Code société" disabled></label></div>
+<label>Adresse email<input name="email" type="email" required></label><div class="pro-champs" hidden><div class="row2"><label>Nom de la société<input name="Société" autocomplete="organization" disabled></label><label>N° SIRET (facultatif)<input name="SIRET" inputmode="numeric" disabled></label></div></div><div class="part-champs"><label>Code société<input name="Code société"></label></div>
 <fieldset><legend>Quelle formule vous intéresse ?</legend>
 <label class="opt"><input type="radio" name="Formule" value="Offre Essentiel (200 tirages)"> Offre Essentiel (200 tirages)</label><label class="opt"><input type="radio" name="Formule" value="Offre Confort (400 tirages)"> Offre Confort (400 tirages)</label><label class="opt"><input type="radio" name="Formule" value="Offre Prestige (700 tirages)"> Offre Prestige (700 tirages)</label><label class="opt"><input type="radio" name="Formule" value="Aucune idée je veux de l’aide"> Aucune idée je veux de l’aide</label></fieldset>
 <div class="row2">
@@ -80,6 +80,6 @@ const lb=document.querySelector('.lightbox');
 if(lb){const im=lb.querySelector('img');document.querySelectorAll('.gi').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();im.src=a.href;lb.hidden=false}));
 lb.addEventListener('click',()=>{lb.hidden=true;im.src=''});document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.click()})}
 </script>
-<script src="../../devis.js?v=5" defer></script>
+<script src="../../devis.js?v=6" defer></script>
 <script>/*lpdSub*/document.querySelectorAll(".sub-toggle").forEach(function(b){b.addEventListener("click",function(e){e.stopPropagation();var o=b.parentNode.classList.toggle("open");b.setAttribute("aria-expanded",o)})});document.addEventListener("click",function(){document.querySelectorAll(".has-sub.open").forEach(function(l){l.classList.remove("open");l.querySelector(".sub-toggle").setAttribute("aria-expanded","false")})});</script>
 </body></html>
