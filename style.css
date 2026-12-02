@@ -332,3 +332,18 @@ header.site nav>ul>li>a,header.site nav .sub-toggle{vertical-align:top}
  header.site nav>ul>li{display:flex;align-items:center}
  header.site nav .sub-toggle{margin:0;line-height:inherit;-webkit-appearance:none;appearance:none;font-family:inherit}
 }
+
+/* Formulaire de devis : choix Particulier / Professionnel */
+.devis .client-choix{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.devis .client-label{font-weight:600;margin-right:4px}
+.devis .client-btn{position:relative;cursor:pointer;font-weight:700}
+.devis .client-btn input{position:absolute;opacity:0;width:1px;height:1px}
+.devis .client-btn span{display:inline-block;min-height:44px;line-height:42px;padding:0 22px;border:1px solid var(--accent);border-radius:999px;color:var(--fg);text-transform:uppercase;font-size:.82rem;letter-spacing:1px;transition:background .2s,color .2s}
+.devis .client-btn input:checked+span{color:#140d06;background:linear-gradient(135deg,#a8743f,#d9a96a 50%,#a8743f);border-color:#d9a96a}
+.devis .client-btn input:focus-visible+span{outline:2px solid var(--accent);outline-offset:3px}
+.devis .pro-champs{display:grid;gap:inherit;padding:16px 18px;border:1px solid var(--line);border-radius:var(--r);background:rgba(196,138,82,.05)}
+.devis .pro-champs[hidden]{display:none}
+.devis label small{font-weight:400;color:var(--muted)}
+.devis .client-choix{display:grid;grid-template-columns:repeat(2,minmax(0,220px));gap:10px}
+.devis .client-label{grid-column:1/-1;margin:0}
+.devis .client-btn span{display:block;text-align:center;padding:0 10px}

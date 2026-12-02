@@ -23,6 +23,18 @@
   [].forEach.call(forms, function (f) {
     var btn = f.querySelector('button[type=submit]');
 
+    // Particulier / Professionnel : les champs pro n'apparaissent (et ne sont envoyés) que pour un professionnel
+    var blocPro = f.querySelector('.pro-champs');
+    function majClient() {
+      var estPro = !!f.querySelector('input[name="Client"][value="Professionnel"]:checked');
+      if (!blocPro) return;
+      blocPro.hidden = !estPro;
+      [].forEach.call(blocPro.querySelectorAll('input'), function (i) { i.disabled = !estPro; });
+      if (f.elements['Société']) f.elements['Société'].required = estPro;
+    }
+    [].forEach.call(f.querySelectorAll('input[name="Client"]'), function (r) { r.addEventListener('change', majClient); });
+    majClient();
+
     // Pas de date passée
     var champDate = f.elements['Date'];
     if (champDate) champDate.min = aujourdhui();
@@ -60,7 +72,10 @@
       var data = {
         'Site': 'La Photo Drômoise – laphotodromoise.com',
         'Envoyé depuis la page': page,
+        'Client': checked('Client') || 'Particulier',
         'Nom & prénom': nom,
+        'Société': val('Société'),
+        'SIRET': val('SIRET'),
         'Téléphone': val('Téléphone'),
         'E-mail': val('email'),
         "Type d'événement": type,
@@ -69,7 +84,7 @@
         "Nombre d'invités": val('Invités') || 'Non précisé',
         'Formule souhaitée': checked('Formule') || 'Non précisée',
         'Options': checked('Options') || 'Aucune',
-        'Code société': val('Code société') || '—',
+        'Code société': checked('Client') === 'Professionnel' ? (val('Code société') || '—') : '',
         'Nous a connus par': val('Source') || 'Non précisé',
         'Message': val('Message') || '—',
         '_subject': '📸 Nouvelle demande de devis · ' + nom + ' · ' + type,

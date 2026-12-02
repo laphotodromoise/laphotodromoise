@@ -18,7 +18,10 @@ var CONFIG = {
 
 // Ordre et libellés des champs affichés dans l'e-mail
 var CHAMPS = [
+  ['Client', 'Client'],
   ['Nom & prénom', 'Nom & prénom'],
+  ['Société', 'Société'],
+  ['SIRET', 'N° SIRET'],
   ['Téléphone', 'Téléphone'],
   ['E-mail', 'E-mail'],
   ["Type d'événement", "Type d'événement"],
@@ -161,7 +164,7 @@ function raisonSpam_(d) {
   }
 
   // Charabia : suites de lettres au hasard (« jBCszBMjPXgLmKjWNt »)
-  ['Nom & prénom', 'Lieu', 'Code société', 'Message'].forEach(function (k) {
+  ['Nom & prénom', 'Société', 'Lieu', 'Code société', 'Message'].forEach(function (k) {
     if (charabia_(d[k])) fortes.push('charabia dans « ' + k + ' »');
   });
 
@@ -194,14 +197,24 @@ function enregistrer_(d, onglet, raison) {
   var sh = onglet ? (ss.getSheetByName(onglet) || ss.insertSheet(onglet)) : ss.getSheets()[0];
   var entetes = ['Reçu le', 'Page'].concat(CHAMPS.map(function (c) { return c[1]; })).concat(['Message']);
   if (onglet) entetes.push('Pourquoi bloqué');
+  var valeurs = {};
+  valeurs['Reçu le'] = new Date(); valeurs['Page'] = d['Envoyé depuis la page'] || '';
+  CHAMPS.forEach(function (c) { valeurs[c[1]] = d[c[0]] || ''; });
+  valeurs['Message'] = d['Message'] || ''; valeurs['Pourquoi bloqué'] = raison || '';
   if (sh.getLastRow() === 0) {
     sh.appendRow(entetes);
     sh.getRange(1, 1, 1, entetes.length).setFontWeight('bold').setBackground('#c48a52').setFontColor('#140d06');
     sh.setFrozenRows(1);
   }
-  var ligne = [new Date(), d['Envoyé depuis la page'] || ''].concat(CHAMPS.map(function (c) { return d[c[0]] || ''; })).concat([d['Message'] || '']);
-  if (onglet) ligne.push(raison);
-  sh.appendRow(ligne);
+  // On range chaque valeur sous sa colonne ; une colonne qui manque (nouveau champ) est ajoutée à droite
+  var tete = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
+  entetes.forEach(function (e) {
+    if (tete.indexOf(e) === -1) {
+      tete.push(e);
+      sh.getRange(1, tete.length).setValue(e).setFontWeight('bold').setBackground('#c48a52').setFontColor('#140d06');
+    }
+  });
+  sh.appendRow(tete.map(function (e) { return e in valeurs ? valeurs[e] : ''; }));
 }
 
 function json_(o) {
