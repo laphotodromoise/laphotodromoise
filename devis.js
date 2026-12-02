@@ -87,7 +87,8 @@
         'Code société': checked('Client') === 'Professionnel' ? (val('Code société') || '—') : '',
         'Nous a connus par': val('Source') || 'Non précisé',
         'Message': val('Message') || '—',
-        '_subject': '📸 Nouvelle demande de devis · ' + nom + ' · ' + type,
+        '_subject': (checked('Client') === 'Professionnel' ? '💼 [Professionnel] ' : '📸 [Particulier] ') + 'Nouvelle demande de devis · '
+          + (checked('Client') === 'Professionnel' && val('Société') ? val('Société') + ' · ' : '') + nom + ' · ' + type,
         '_replyto': val('email'),
         '_template': 'table',
         '_captcha': 'false'

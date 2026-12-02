@@ -47,7 +47,9 @@ function doPost(e) {
 
   var type = d["Type d'événement"] || 'Événement';
   var nom = d['Nom & prénom'];
-  var sujet = '📸 Nouvelle demande de devis · ' + nom + ' · ' + type;
+  var pro = d['Client'] === 'Professionnel';
+  var sujet = (pro ? '💼 [Professionnel] ' : '📸 [Particulier] ') + 'Nouvelle demande de devis · '
+            + (pro && d['Société'] ? d['Société'] + ' · ' : '') + nom + ' · ' + type;
 
   MailApp.sendEmail({
     to: CONFIG.destinataire,
