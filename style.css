@@ -348,3 +348,6 @@ header.site nav>ul>li>a,header.site nav .sub-toggle{vertical-align:top}
 .devis .client-label{grid-column:1/-1;margin:0}
 .devis .client-btn span{display:block;text-align:center;padding:0 10px}
 .devis .part-champs{display:grid;gap:inherit}.devis .part-champs[hidden]{display:none}
+
+/* Page Mariage : cadrer le téléphone du livre d'or audio */
+.card.qual img.livre-audio{object-position:50% 88%}
